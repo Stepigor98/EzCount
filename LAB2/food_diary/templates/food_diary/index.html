@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EzCount | Calorie Counter</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem 1rem;
+            background: #eaf3f0;
+            color: #233531;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 32rem;
+            margin: 0 auto;
+            padding: clamp(1.25rem, 5vw, 2rem);
+            border: 1px solid #d5e4de;
+            border-radius: 0.75rem;
+            background: #fff;
+        }
+
+        h1 {
+            margin: 0;
+            color: #164b3c;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: #47665d;
+            font-size: 0.875rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: #275b4c;
+            font-weight: 600;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #91ada3;
+            border-radius: 0.4rem;
+            font: inherit;
+        }
+
+        button {
+            display: inline-block;
+            padding: 0.55rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 0.4rem;
+            font: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            background: #236651;
+            color: #fff;
+        }
+
+        .reset {
+            margin-left: 0.35rem;
+            border-color: #b6cec4;
+            background: #edf5f2;
+            color: #245747;
+        }
+
+        button:hover {
+            background: #194f3e;
+        }
+
+        .reset:hover {
+            background: #dcece6;
+        }
+
+        .errorlist {
+            color: #9c2525;
+        }
+
+        .total {
+            padding-top: 0.75rem;
+            border-top: 1px solid #d5e4de;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>EzCount</h1>
+        <p class="subtitle">Calorie Counter</p>
+
+        <form method="post" action="{% url 'add_entry' %}">
+            {% csrf_token %}
+            <p>
+                <label for="name">Food</label>
+                <input id="name" name="name" value="{{ form.name.value|default_if_none:'' }}" maxlength="100" required>
+                {{ form.name.errors }}
+            </p>
+            <p>
+                <label for="calories">Calories per serving (kcal)</label>
+                <input id="calories" name="calories" type="number" value="{{ form.calories.value|default_if_none:'' }}" min="0" required>
+                {{ form.calories.errors }}
+            </p>
+            <button type="submit">Add</button>
+            <button type="submit" class="reset" formaction="{% url 'reset_entries' %}" formnovalidate
+                    onclick="return confirm('Clear all food entries for today?')">Reset</button>
+        </form>
+
+        <h2>Today</h2>
+        <ul>
+            {% for entry in entries %}
+                <li>{{ entry.name }} — {{ entry.calories }} kcal</li>
+            {% empty %}
+                <li>No food logged yet.</li>
+            {% endfor %}
+        </ul>
+        <p class="total">Total <strong>{{ total }} kcal</strong></p>
+    </main>
+</body>
+</html>

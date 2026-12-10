@@ -1,0 +1,39 @@
+EzCount - Test Results
+Test date: 2026-12-10
+
+1. Add 10 food entries
+ 1. Oatmeal: 250 kcal
+ 2. Banana: 105 kcal
+ 3. Greek yogurt: 130 kcal
+ 4. Boiled egg: 78 kcal
+ 5. Chicken breast: 165 kcal
+ 6. Brown rice: 216 kcal
+ 7. Apple: 95 kcal
+ 8. Almonds: 164 kcal
+ 9. Salmon: 208 kcal
+10. Carrots: 50 kcal
+Expected: 10 entries, 1461 kcal
+After reloading Today: 10 entries, 1461 kcal
+Result: PASS TEST
+
+2. First Reset
+Expected: 0 entries, 0 kcal
+Result: PASS ЕУЫЕ
+
+3. Add 5 different food entries
+ 1. Toast: 80 kcal
+ 2. Orange: 62 kcal
+ 3. Cottage cheese: 110 kcal
+ 4. Lentil soup: 180 kcal
+ 5. Avocado: 160 kcal
+Expected: 5 entries, 592 kcal
+Actual after reloading Today: 5 entries, 592 kcal
+Result: PASS TEST
+
+4. Second Reset
+Expected: 0 entries, 0 kcal
+Actual after reloading Today: 0 entries, 0 kcal
+Empty-state message: No food logged yet.
+Result: PASS TEST
+
+Overall result: 4 of 4 checks passed.
